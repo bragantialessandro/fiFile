@@ -4,6 +4,8 @@
  */
 package bragantialessandro_FIFile;
 
+import java.io.IOException;
+
 /**
  *
  * @author braganti.alessandro
@@ -280,10 +282,12 @@ public class FormCampionato extends javax.swing.JFrame {
 
     private void cmbSquadreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSquadreActionPerformed
         if (stagioneAttuale != null && cmbSquadre.getSelectedItem() != null) {
-        String nome = cmbSquadre.getSelectedItem().toString();
-        mandaComando(Protocollo.SCEGLI_SQUADRA + Protocollo.SEPARATORE + nome);
-        mostraStemma(nome, lblLogoSquadraScelta);
-    }
+            String nome = cmbSquadre.getSelectedItem().toString();
+            stagioneAttuale.nomeSquadraScelta = nome;
+            mandaComando(Protocollo.SCEGLI_SQUADRA + Protocollo.SEPARATORE + nome);
+            mostraStemma(nome, lblLogoSquadraScelta);
+            aggiornaSchermo(stagioneAttuale);
+        }
     }//GEN-LAST:event_cmbSquadreActionPerformed
 //METODI
     private String mandaComando(String comando) {
@@ -296,12 +300,18 @@ public class FormCampionato extends javax.swing.JFrame {
             String risposta = ricevi.readLine();
             connessione.close();
             return risposta;
-        } catch (Exception errore) {
+        } catch (IOException errore) {
             javax.swing.JOptionPane.showMessageDialog(this, "Avvia prima il Server! Errore: " + errore.getMessage());
             return null;
         }
     }
     private void avviaEResetta() {
+        // 1. Ricorda quale squadra era selezionata prima del reset (se presente)
+        String squadraPrecedente = null;
+        if (cmbSquadre.getSelectedItem() != null) {
+            squadraPrecedente = cmbSquadre.getSelectedItem().toString();
+        }
+
         String testoJson = mandaComando(Protocollo.CARICA_E_RESET);
         if (testoJson != null) {
             stagioneAttuale = gson.fromJson(testoJson, StatoStagione.class);
@@ -312,12 +322,24 @@ public class FormCampionato extends javax.swing.JFrame {
                 cmbSquadre.addItem(s.nome);
             }
 
+            // 2. Ripristina la squadra che avevi selezionato e comunicala al Server
+            if (squadraPrecedente != null) {
+                cmbSquadre.setSelectedItem(squadraPrecedente);
+                stagioneAttuale.nomeSquadraScelta = squadraPrecedente;
+                mandaComando(Protocollo.SCEGLI_SQUADRA + Protocollo.SEPARATORE + squadraPrecedente);
+                mostraStemma(squadraPrecedente, lblLogoSquadraScelta);
+            } else if (cmbSquadre.getSelectedItem() != null) {
+                String prima = cmbSquadre.getSelectedItem().toString();
+                stagioneAttuale.nomeSquadraScelta = prima;
+                mandaComando(Protocollo.SCEGLI_SQUADRA + Protocollo.SEPARATORE + prima);
+                mostraStemma(prima, lblLogoSquadraScelta);
+            }
+
             lblRisultatoCasa.setText("0");
             lblRisultatoOspiti.setText("0");
             aggiornaSchermo(stagioneAttuale);
         }
     }
-
     private void giocaProssima() {
         if (cmbSquadre.getSelectedItem() == null) {
             return;
@@ -378,21 +400,36 @@ public class FormCampionato extends javax.swing.JFrame {
 
                 if (stagioneAttuale.nomeSquadraScelta != null) {
                     cmbSquadre.setSelectedItem(stagioneAttuale.nomeSquadraScelta);
+                    mostraStemma(stagioneAttuale.nomeSquadraScelta, lblLogoSquadraScelta);
                 }
                 aggiornaSchermo(stagioneAttuale);
             }
         }
     }
+
     private void aggiornaSchermo(StatoStagione stato) {
-        // 1. Riempie la tabella della classifica
+        // 1. Riempie la tabella della classifica ed evidenzia la squadra scelta
         javax.swing.table.DefaultTableModel tabellaClassifica = (javax.swing.table.DefaultTableModel) tblClassifica.getModel();
         tabellaClassifica.setRowCount(0);
+        int rigaDaEvidenziare = -1;
+
         for (int i = 0; i < stato.classifica.size(); i++) {
             Squadra s = stato.classifica.get(i);
+            String nomeVisualizzato = s.nome;
+
+            if (stato.nomeSquadraScelta != null && s.nome.equals(stato.nomeSquadraScelta)) {
+                nomeVisualizzato = "➤ " + s.nome.toUpperCase();
+                rigaDaEvidenziare = i;
+            }
+
             Object[] riga = {
-                (i + 1) + "°", s.nome, s.punti, s.giocate, s.vinte, s.pareggiate, s.perse, s.golFatti, s.golSubiti
+                (i + 1) + "°", nomeVisualizzato, s.punti, s.giocate, s.vinte, s.pareggiate, s.perse, s.golFatti, s.golSubiti
             };
             tabellaClassifica.addRow(riga);
+        }
+
+        if (rigaDaEvidenziare != -1) {
+            tblClassifica.setRowSelectionInterval(rigaDaEvidenziare, rigaDaEvidenziare);
         }
 
         // 2. Aggiorna il tabellone risultato e gli stemmi delle due sfidanti
@@ -420,6 +457,33 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
 
+    private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
+        if (stagioneAttuale == null || nomeSquadra == null) {
+            etichetta.setIcon(null);
+            etichetta.setText("");
+            return;
+        }
+        for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
+            Squadra s = stagioneAttuale.classifica.get(i);
+            if (s.nome.equals(nomeSquadra)) {
+                if (s.stemma != null) {
+                    try {
+                        java.net.URL indirizzoImmagine = new java.net.URL(s.stemma + "/tiny");
+                        javax.swing.ImageIcon icona = new javax.swing.ImageIcon(indirizzoImmagine);
+                        java.awt.Image immagine = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
+                        etichetta.setText("");
+                        etichetta.setIcon(new javax.swing.ImageIcon(immagine));
+                        return;
+                    } catch (Exception errore) {
+                        // Se fallisce il caricamento mostra il nome sotto
+                    }
+                }
+                etichetta.setIcon(null);
+                etichetta.setText(nomeSquadra);
+                return;
+            }
+        }
+    }
     private int cercaPosizione(String nomeSquadra) {
         for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
             Squadra s = stagioneAttuale.classifica.get(i);
@@ -430,27 +494,6 @@ public class FormCampionato extends javax.swing.JFrame {
         return -1;
     }
 
-    private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
-        if (stagioneAttuale == null) {
-            return;
-        }
-        for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
-            Squadra s = stagioneAttuale.classifica.get(i);
-            if (s.nome.equals(nomeSquadra) && s.stemma != null) {
-                try {
-                    java.net.URL indirizzoImmagine = new java.net.URL(s.stemma + "/tiny");
-                    javax.swing.ImageIcon icona = new javax.swing.ImageIcon(indirizzoImmagine);
-                    java.awt.Image immagine = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
-                    etichetta.setText("");
-                    etichetta.setIcon(new javax.swing.ImageIcon(immagine));
-                } catch (Exception errore) {
-                    etichetta.setIcon(null);
-                    etichetta.setText(nomeSquadra);
-                }
-                break;
-            }
-        }
-    }
     
     
     
@@ -462,31 +505,7 @@ public class FormCampionato extends javax.swing.JFrame {
     
     
     
-    
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormCampionato().setVisible(true));
-    }
+  
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCaricaPercorso;

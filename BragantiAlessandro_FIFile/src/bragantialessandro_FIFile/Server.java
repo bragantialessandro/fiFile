@@ -157,7 +157,7 @@ public class Server {
         }
     }
 
-    private void caricaDatiDiRiserva() {
+   private void caricaDatiDiRiserva() {
         String[] nomiSquadre = {
             "Arezzo", "Ascoli", "Campobasso", "Carpi", "Gubbio",
             "Legnago Salus", "Lucchese", "Milan Futuro", "Perugia", "Pescara",
@@ -173,7 +173,7 @@ public class Server {
             stagione.classifica.add(s);
         }
 
-        // Genera automaticamente il calendario completo (andata e ritorno)
+        // Genera automaticamente il calendario completo con alternanza casa/trasferta
         int numSquadre = stagione.classifica.size();
         int giornateAndata = numSquadre - 1;
         int idPartita = 1;
@@ -184,6 +184,13 @@ public class Server {
                 int idxOspite = (numSquadre - 1 - i + g) % (numSquadre - 1);
                 if (i == 0) {
                     idxOspite = numSquadre - 1;
+                }
+
+                // Alterna casa e trasferta nelle giornate pari e dispari
+                if (g % 2 == 1) {
+                    int temp = idxCasa;
+                    idxCasa = idxOspite;
+                    idxOspite = temp;
                 }
 
                 Squadra casa = stagione.classifica.get(idxCasa);
@@ -199,7 +206,7 @@ public class Server {
                 andata.squadraOspite = ospite.nome;
                 stagione.calendario.add(andata);
 
-                // Partita di ritorno
+                // Partita di ritorno (campi invertiti rispetto all'andata)
                 Partita ritorno = new Partita();
                 ritorno.id = String.valueOf(idPartita++);
                 ritorno.giornata = String.valueOf(g + 1 + giornateAndata);
