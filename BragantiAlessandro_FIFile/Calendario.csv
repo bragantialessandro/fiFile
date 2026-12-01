@@ -1,240 +1,240 @@
-1;1;Calzolaro;12;Santa Sabina
-1;3;Casa del Diavolo;13;Selci Nardi
-1;4;Castel del Piano;7;Lama
-1;9;Marra San Feliciano;2;Capocavallo
-1;8;Mantignana Montemalbe;15;Ventinella
-1;10;Nestor;5;Citta di Castello
-1;14;Tuoro;11;Pontevalleceppi Ripa
-1;16;Virtus Sangiustino;6;Deruta San Nicolo
-2;12;Santa Sabina;3;Casa del Diavolo
-2;13;Selci Nardi;4;Castel del Piano
-2;7;Lama;9;Marra San Feliciano
-2;2;Capocavallo;8;Mantignana Montemalbe
-2;15;Ventinella;10;Nestor
-2;5;Citta di Castello;14;Tuoro
-2;11;Pontevalleceppi Ripa;16;Virtus Sangiustino
-2;6;Deruta San Nicolo;1;Calzolaro
-3;3;Casa del Diavolo;6;Deruta San Nicolo
-3;4;Castel del Piano;12;Santa Sabina
-3;9;Marra San Feliciano;13;Selci Nardi
-3;8;Mantignana Montemalbe;7;Lama
-3;10;Nestor;2;Capocavallo
-3;14;Tuoro;15;Ventinella
-3;16;Virtus Sangiustino;5;Citta di Castello
-3;1;Calzolaro;11;Pontevalleceppi Ripa
-4;6;Deruta San Nicolo;4;Castel del Piano
-4;12;Santa Sabina;9;Marra San Feliciano
-4;13;Selci Nardi;8;Mantignana Montemalbe
-4;7;Lama;10;Nestor
-4;2;Capocavallo;14;Tuoro
-4;15;Ventinella;16;Virtus Sangiustino
-4;5;Citta di Castello;1;Calzolaro
-4;11;Pontevalleceppi Ripa;3;Casa del Diavolo
-5;4;Castel del Piano;11;Pontevalleceppi Ripa
-5;9;Marra San Feliciano;6;Deruta San Nicolo
-5;8;Mantignana Montemalbe;12;Santa Sabina
-5;10;Nestor;13;Selci Nardi
-5;14;Tuoro;7;Lama
-5;16;Virtus Sangiustino;2;Capocavallo
-5;1;Calzolaro;15;Ventinella
-5;3;Casa del Diavolo;5;Citta di Castello
-6;11;Pontevalleceppi Ripa;9;Marra San Feliciano
-6;6;Deruta San Nicolo;8;Mantignana Montemalbe
+1;1;Calzolaro;16;Virtus Sangiustino
+1;2;Capocavallo;15;Ventinella
+1;3;Casa del Diavolo;14;Tuoro
+1;4;Castel del Piano;13;Selci Nardi
+1;5;Citta di Castello;12;Santa Sabina
+1;6;Deruta San Nicolo;11;Pontevalleceppi Ripa
+1;7;Lama;10;Nestor
+1;8;Mantignana Montemalbe;9;Marra San Feliciano
+2;16;Virtus Sangiustino;9;Marra San Feliciano
+2;10;Nestor;8;Mantignana Montemalbe
+2;11;Pontevalleceppi Ripa;7;Lama
+2;12;Santa Sabina;6;Deruta San Nicolo
+2;13;Selci Nardi;5;Citta di Castello
+2;14;Tuoro;4;Castel del Piano
+2;15;Ventinella;3;Casa del Diavolo
+2;1;Calzolaro;2;Capocavallo
+3;2;Capocavallo;16;Virtus Sangiustino
+3;3;Casa del Diavolo;1;Calzolaro
+3;4;Castel del Piano;15;Ventinella
+3;5;Citta di Castello;14;Tuoro
+3;6;Deruta San Nicolo;13;Selci Nardi
+3;7;Lama;12;Santa Sabina
+3;8;Mantignana Montemalbe;11;Pontevalleceppi Ripa
+3;9;Marra San Feliciano;10;Nestor
+4;16;Virtus Sangiustino;10;Nestor
+4;11;Pontevalleceppi Ripa;9;Marra San Feliciano
+4;12;Santa Sabina;8;Mantignana Montemalbe
+4;13;Selci Nardi;7;Lama
+4;14;Tuoro;6;Deruta San Nicolo
+4;15;Ventinella;5;Citta di Castello
+4;1;Calzolaro;4;Castel del Piano
+4;2;Capocavallo;3;Casa del Diavolo
+5;3;Casa del Diavolo;16;Virtus Sangiustino
+5;4;Castel del Piano;2;Capocavallo
+5;5;Citta di Castello;1;Calzolaro
+5;6;Deruta San Nicolo;15;Ventinella
+5;7;Lama;14;Tuoro
+5;8;Mantignana Montemalbe;13;Selci Nardi
+5;9;Marra San Feliciano;12;Santa Sabina
+5;10;Nestor;11;Pontevalleceppi Ripa
+6;16;Virtus Sangiustino;11;Pontevalleceppi Ripa
 6;12;Santa Sabina;10;Nestor
-6;13;Selci Nardi;14;Tuoro
-6;7;Lama;16;Virtus Sangiustino
-6;2;Capocavallo;1;Calzolaro
-6;15;Ventinella;3;Casa del Diavolo
-6;5;Citta di Castello;4;Castel del Piano
-7;9;Marra San Feliciano;5;Citta di Castello
-7;8;Mantignana Montemalbe;11;Pontevalleceppi Ripa
-7;10;Nestor;6;Deruta San Nicolo
-7;14;Tuoro;12;Santa Sabina
-7;16;Virtus Sangiustino;13;Selci Nardi
-7;1;Calzolaro;7;Lama
-7;3;Casa del Diavolo;2;Capocavallo
-7;4;Castel del Piano;15;Ventinella
-8;5;Citta di Castello;8;Mantignana Montemalbe
-8;11;Pontevalleceppi Ripa;10;Nestor
-8;6;Deruta San Nicolo;14;Tuoro
-8;12;Santa Sabina;16;Virtus Sangiustino
-8;13;Selci Nardi;1;Calzolaro
-8;7;Lama;3;Casa del Diavolo
-8;2;Capocavallo;4;Castel del Piano
+6;13;Selci Nardi;9;Marra San Feliciano
+6;14;Tuoro;8;Mantignana Montemalbe
+6;15;Ventinella;7;Lama
+6;1;Calzolaro;6;Deruta San Nicolo
+6;2;Capocavallo;5;Citta di Castello
+6;3;Casa del Diavolo;4;Castel del Piano
+7;4;Castel del Piano;16;Virtus Sangiustino
+7;5;Citta di Castello;3;Casa del Diavolo
+7;6;Deruta San Nicolo;2;Capocavallo
+7;7;Lama;1;Calzolaro
+7;8;Mantignana Montemalbe;15;Ventinella
+7;9;Marra San Feliciano;14;Tuoro
+7;10;Nestor;13;Selci Nardi
+7;11;Pontevalleceppi Ripa;12;Santa Sabina
+8;16;Virtus Sangiustino;12;Santa Sabina
+8;13;Selci Nardi;11;Pontevalleceppi Ripa
+8;14;Tuoro;10;Nestor
 8;15;Ventinella;9;Marra San Feliciano
-9;8;Mantignana Montemalbe;15;Ventinella
-9;10;Nestor;5;Citta di Castello
-9;14;Tuoro;11;Pontevalleceppi Ripa
-9;16;Virtus Sangiustino;6;Deruta San Nicolo
-9;1;Calzolaro;12;Santa Sabina
-9;3;Casa del Diavolo;13;Selci Nardi
-9;4;Castel del Piano;7;Lama
-9;9;Marra San Feliciano;2;Capocavallo
-10;15;Ventinella;10;Nestor
-10;5;Citta di Castello;14;Tuoro
-10;11;Pontevalleceppi Ripa;16;Virtus Sangiustino
-10;6;Deruta San Nicolo;1;Calzolaro
-10;12;Santa Sabina;3;Casa del Diavolo
-10;13;Selci Nardi;4;Castel del Piano
-10;7;Lama;9;Marra San Feliciano
-10;2;Capocavallo;8;Mantignana Montemalbe
+8;1;Calzolaro;8;Mantignana Montemalbe
+8;2;Capocavallo;7;Lama
+8;3;Casa del Diavolo;6;Deruta San Nicolo
+8;4;Castel del Piano;5;Citta di Castello
+9;5;Citta di Castello;16;Virtus Sangiustino
+9;6;Deruta San Nicolo;4;Castel del Piano
+9;7;Lama;3;Casa del Diavolo
+9;8;Mantignana Montemalbe;2;Capocavallo
+9;9;Marra San Feliciano;1;Calzolaro
+9;10;Nestor;15;Ventinella
+9;11;Pontevalleceppi Ripa;14;Tuoro
+9;12;Santa Sabina;13;Selci Nardi
+10;16;Virtus Sangiustino;13;Selci Nardi
+10;14;Tuoro;12;Santa Sabina
+10;15;Ventinella;11;Pontevalleceppi Ripa
+10;1;Calzolaro;10;Nestor
+10;2;Capocavallo;9;Marra San Feliciano
+10;3;Casa del Diavolo;8;Mantignana Montemalbe
+10;4;Castel del Piano;7;Lama
+10;5;Citta di Castello;6;Deruta San Nicolo
+11;6;Deruta San Nicolo;16;Virtus Sangiustino
+11;7;Lama;5;Citta di Castello
+11;8;Mantignana Montemalbe;4;Castel del Piano
+11;9;Marra San Feliciano;3;Casa del Diavolo
 11;10;Nestor;2;Capocavallo
-11;14;Tuoro;15;Ventinella
-11;16;Virtus Sangiustino;5;Citta di Castello
-11;1;Calzolaro;11;Pontevalleceppi Ripa
-11;3;Casa del Diavolo;6;Deruta San Nicolo
-11;4;Castel del Piano;12;Santa Sabina
-11;9;Marra San Feliciano;13;Selci Nardi
-11;8;Mantignana Montemalbe;7;Lama
-12;2;Capocavallo;14;Tuoro
-12;15;Ventinella;16;Virtus Sangiustino
-12;5;Citta di Castello;1;Calzolaro
-12;11;Pontevalleceppi Ripa;3;Casa del Diavolo
-12;6;Deruta San Nicolo;4;Castel del Piano
-12;12;Santa Sabina;9;Marra San Feliciano
-12;13;Selci Nardi;8;Mantignana Montemalbe
-12;7;Lama;10;Nestor
-13;14;Tuoro;7;Lama
-13;16;Virtus Sangiustino;2;Capocavallo
-13;1;Calzolaro;15;Ventinella
-13;3;Casa del Diavolo;5;Citta di Castello
-13;4;Castel del Piano;11;Pontevalleceppi Ripa
-13;9;Marra San Feliciano;6;Deruta San Nicolo
-13;8;Mantignana Montemalbe;12;Santa Sabina
-13;10;Nestor;13;Selci Nardi
-14;7;Lama;16;Virtus Sangiustino
-14;2;Capocavallo;1;Calzolaro
-14;15;Ventinella;3;Casa del Diavolo
-14;5;Citta di Castello;4;Castel del Piano
-14;11;Pontevalleceppi Ripa;9;Marra San Feliciano
-14;6;Deruta San Nicolo;8;Mantignana Montemalbe
-14;12;Santa Sabina;10;Nestor
-14;13;Selci Nardi;14;Tuoro
-15;16;Virtus Sangiustino;13;Selci Nardi
-15;1;Calzolaro;7;Lama
-15;3;Casa del Diavolo;2;Capocavallo
-15;4;Castel del Piano;15;Ventinella
-15;9;Marra San Feliciano;5;Citta di Castello
-15;8;Mantignana Montemalbe;11;Pontevalleceppi Ripa
+11;11;Pontevalleceppi Ripa;1;Calzolaro
+11;12;Santa Sabina;15;Ventinella
+11;13;Selci Nardi;14;Tuoro
+12;16;Virtus Sangiustino;14;Tuoro
+12;15;Ventinella;13;Selci Nardi
+12;1;Calzolaro;12;Santa Sabina
+12;2;Capocavallo;11;Pontevalleceppi Ripa
+12;3;Casa del Diavolo;10;Nestor
+12;4;Castel del Piano;9;Marra San Feliciano
+12;5;Citta di Castello;8;Mantignana Montemalbe
+12;6;Deruta San Nicolo;7;Lama
+13;7;Lama;16;Virtus Sangiustino
+13;8;Mantignana Montemalbe;6;Deruta San Nicolo
+13;9;Marra San Feliciano;5;Citta di Castello
+13;10;Nestor;4;Castel del Piano
+13;11;Pontevalleceppi Ripa;3;Casa del Diavolo
+13;12;Santa Sabina;2;Capocavallo
+13;13;Selci Nardi;1;Calzolaro
+13;14;Tuoro;15;Ventinella
+14;16;Virtus Sangiustino;15;Ventinella
+14;1;Calzolaro;14;Tuoro
+14;2;Capocavallo;13;Selci Nardi
+14;3;Casa del Diavolo;12;Santa Sabina
+14;4;Castel del Piano;11;Pontevalleceppi Ripa
+14;5;Citta di Castello;10;Nestor
+14;6;Deruta San Nicolo;9;Marra San Feliciano
+14;7;Lama;8;Mantignana Montemalbe
+15;8;Mantignana Montemalbe;16;Virtus Sangiustino
+15;9;Marra San Feliciano;7;Lama
 15;10;Nestor;6;Deruta San Nicolo
-15;14;Tuoro;12;Santa Sabina
-16;12;Santa Sabina;1;Calzolaro
-16;13;Selci Nardi;3;Casa del Diavolo
-16;7;Lama;4;Castel del Piano
-16;2;Capocavallo;9;Marra San Feliciano
-16;15;Ventinella;8;Mantignana Montemalbe
-16;5;Citta di Castello;10;Nestor
-16;11;Pontevalleceppi Ripa;14;Tuoro
-16;6;Deruta San Nicolo;16;Virtus Sangiustino
-17;3;Casa del Diavolo;12;Santa Sabina
-17;4;Castel del Piano;13;Selci Nardi
-17;9;Marra San Feliciano;7;Lama
-17;8;Mantignana Montemalbe;2;Capocavallo
-17;10;Nestor;15;Ventinella
-17;14;Tuoro;5;Citta di Castello
-17;16;Virtus Sangiustino;11;Pontevalleceppi Ripa
-17;1;Calzolaro;6;Deruta San Nicolo
-18;6;Deruta San Nicolo;3;Casa del Diavolo
-18;12;Santa Sabina;4;Castel del Piano
-18;13;Selci Nardi;9;Marra San Feliciano
-18;7;Lama;8;Mantignana Montemalbe
-18;2;Capocavallo;10;Nestor
-18;15;Ventinella;14;Tuoro
-18;5;Citta di Castello;16;Virtus Sangiustino
-18;11;Pontevalleceppi Ripa;1;Calzolaro
-19;4;Castel del Piano;6;Deruta San Nicolo
-19;9;Marra San Feliciano;12;Santa Sabina
-19;8;Mantignana Montemalbe;13;Selci Nardi
-19;10;Nestor;7;Lama
-19;14;Tuoro;2;Capocavallo
-19;16;Virtus Sangiustino;15;Ventinella
-19;1;Calzolaro;5;Citta di Castello
-19;3;Casa del Diavolo;11;Pontevalleceppi Ripa
-20;11;Pontevalleceppi Ripa;4;Castel del Piano
-20;6;Deruta San Nicolo;9;Marra San Feliciano
-20;12;Santa Sabina;8;Mantignana Montemalbe
-20;13;Selci Nardi;10;Nestor
-20;7;Lama;14;Tuoro
-20;2;Capocavallo;16;Virtus Sangiustino
-20;15;Ventinella;1;Calzolaro
-20;5;Citta di Castello;3;Casa del Diavolo
-21;9;Marra San Feliciano;11;Pontevalleceppi Ripa
-21;8;Mantignana Montemalbe;6;Deruta San Nicolo
+15;11;Pontevalleceppi Ripa;5;Citta di Castello
+15;12;Santa Sabina;4;Castel del Piano
+15;13;Selci Nardi;3;Casa del Diavolo
+15;14;Tuoro;2;Capocavallo
+15;15;Ventinella;1;Calzolaro
+16;16;Virtus Sangiustino;1;Calzolaro
+16;15;Ventinella;2;Capocavallo
+16;14;Tuoro;3;Casa del Diavolo
+16;13;Selci Nardi;4;Castel del Piano
+16;12;Santa Sabina;5;Citta di Castello
+16;11;Pontevalleceppi Ripa;6;Deruta San Nicolo
+16;10;Nestor;7;Lama
+16;9;Marra San Feliciano;8;Mantignana Montemalbe
+17;9;Marra San Feliciano;16;Virtus Sangiustino
+17;8;Mantignana Montemalbe;10;Nestor
+17;7;Lama;11;Pontevalleceppi Ripa
+17;6;Deruta San Nicolo;12;Santa Sabina
+17;5;Citta di Castello;13;Selci Nardi
+17;4;Castel del Piano;14;Tuoro
+17;3;Casa del Diavolo;15;Ventinella
+17;2;Capocavallo;1;Calzolaro
+18;16;Virtus Sangiustino;2;Capocavallo
+18;1;Calzolaro;3;Casa del Diavolo
+18;15;Ventinella;4;Castel del Piano
+18;14;Tuoro;5;Citta di Castello
+18;13;Selci Nardi;6;Deruta San Nicolo
+18;12;Santa Sabina;7;Lama
+18;11;Pontevalleceppi Ripa;8;Mantignana Montemalbe
+18;10;Nestor;9;Marra San Feliciano
+19;10;Nestor;16;Virtus Sangiustino
+19;9;Marra San Feliciano;11;Pontevalleceppi Ripa
+19;8;Mantignana Montemalbe;12;Santa Sabina
+19;7;Lama;13;Selci Nardi
+19;6;Deruta San Nicolo;14;Tuoro
+19;5;Citta di Castello;15;Ventinella
+19;4;Castel del Piano;1;Calzolaro
+19;3;Casa del Diavolo;2;Capocavallo
+20;16;Virtus Sangiustino;3;Casa del Diavolo
+20;2;Capocavallo;4;Castel del Piano
+20;1;Calzolaro;5;Citta di Castello
+20;15;Ventinella;6;Deruta San Nicolo
+20;14;Tuoro;7;Lama
+20;13;Selci Nardi;8;Mantignana Montemalbe
+20;12;Santa Sabina;9;Marra San Feliciano
+20;11;Pontevalleceppi Ripa;10;Nestor
+21;11;Pontevalleceppi Ripa;16;Virtus Sangiustino
 21;10;Nestor;12;Santa Sabina
-21;14;Tuoro;13;Selci Nardi
-21;16;Virtus Sangiustino;7;Lama
-21;1;Calzolaro;2;Capocavallo
-21;3;Casa del Diavolo;15;Ventinella
-21;4;Castel del Piano;5;Citta di Castello
-22;5;Citta di Castello;9;Marra San Feliciano
-22;11;Pontevalleceppi Ripa;8;Mantignana Montemalbe
-22;6;Deruta San Nicolo;10;Nestor
-22;12;Santa Sabina;14;Tuoro
-22;13;Selci Nardi;16;Virtus Sangiustino
-22;7;Lama;1;Calzolaro
-22;2;Capocavallo;3;Casa del Diavolo
-22;15;Ventinella;4;Castel del Piano
-23;8;Mantignana Montemalbe;5;Citta di Castello
-23;10;Nestor;11;Pontevalleceppi Ripa
-23;14;Tuoro;6;Deruta San Nicolo
-23;16;Virtus Sangiustino;12;Santa Sabina
-23;1;Calzolaro;13;Selci Nardi
-23;3;Casa del Diavolo;7;Lama
-23;4;Castel del Piano;2;Capocavallo
+21;9;Marra San Feliciano;13;Selci Nardi
+21;8;Mantignana Montemalbe;14;Tuoro
+21;7;Lama;15;Ventinella
+21;6;Deruta San Nicolo;1;Calzolaro
+21;5;Citta di Castello;2;Capocavallo
+21;4;Castel del Piano;3;Casa del Diavolo
+22;16;Virtus Sangiustino;4;Castel del Piano
+22;3;Casa del Diavolo;5;Citta di Castello
+22;2;Capocavallo;6;Deruta San Nicolo
+22;1;Calzolaro;7;Lama
+22;15;Ventinella;8;Mantignana Montemalbe
+22;14;Tuoro;9;Marra San Feliciano
+22;13;Selci Nardi;10;Nestor
+22;12;Santa Sabina;11;Pontevalleceppi Ripa
+23;12;Santa Sabina;16;Virtus Sangiustino
+23;11;Pontevalleceppi Ripa;13;Selci Nardi
+23;10;Nestor;14;Tuoro
 23;9;Marra San Feliciano;15;Ventinella
-24;15;Ventinella;8;Mantignana Montemalbe
-24;5;Citta di Castello;10;Nestor
-24;11;Pontevalleceppi Ripa;14;Tuoro
-24;6;Deruta San Nicolo;16;Virtus Sangiustino
-24;12;Santa Sabina;1;Calzolaro
-24;13;Selci Nardi;3;Casa del Diavolo
-24;7;Lama;4;Castel del Piano
-24;2;Capocavallo;9;Marra San Feliciano
-25;10;Nestor;15;Ventinella
-25;14;Tuoro;5;Citta di Castello
-25;16;Virtus Sangiustino;11;Pontevalleceppi Ripa
-25;1;Calzolaro;6;Deruta San Nicolo
-25;3;Casa del Diavolo;12;Santa Sabina
-25;4;Castel del Piano;13;Selci Nardi
-25;9;Marra San Feliciano;7;Lama
-25;8;Mantignana Montemalbe;2;Capocavallo
+23;8;Mantignana Montemalbe;1;Calzolaro
+23;7;Lama;2;Capocavallo
+23;6;Deruta San Nicolo;3;Casa del Diavolo
+23;5;Citta di Castello;4;Castel del Piano
+24;16;Virtus Sangiustino;5;Citta di Castello
+24;4;Castel del Piano;6;Deruta San Nicolo
+24;3;Casa del Diavolo;7;Lama
+24;2;Capocavallo;8;Mantignana Montemalbe
+24;1;Calzolaro;9;Marra San Feliciano
+24;15;Ventinella;10;Nestor
+24;14;Tuoro;11;Pontevalleceppi Ripa
+24;13;Selci Nardi;12;Santa Sabina
+25;13;Selci Nardi;16;Virtus Sangiustino
+25;12;Santa Sabina;14;Tuoro
+25;11;Pontevalleceppi Ripa;15;Ventinella
+25;10;Nestor;1;Calzolaro
+25;9;Marra San Feliciano;2;Capocavallo
+25;8;Mantignana Montemalbe;3;Casa del Diavolo
+25;7;Lama;4;Castel del Piano
+25;6;Deruta San Nicolo;5;Citta di Castello
+26;16;Virtus Sangiustino;6;Deruta San Nicolo
+26;5;Citta di Castello;7;Lama
+26;4;Castel del Piano;8;Mantignana Montemalbe
+26;3;Casa del Diavolo;9;Marra San Feliciano
 26;2;Capocavallo;10;Nestor
-26;15;Ventinella;14;Tuoro
-26;5;Citta di Castello;16;Virtus Sangiustino
-26;11;Pontevalleceppi Ripa;1;Calzolaro
-26;6;Deruta San Nicolo;3;Casa del Diavolo
-26;12;Santa Sabina;4;Castel del Piano
-26;13;Selci Nardi;9;Marra San Feliciano
-26;7;Lama;8;Mantignana Montemalbe
-27;14;Tuoro;2;Capocavallo
-27;16;Virtus Sangiustino;15;Ventinella
-27;1;Calzolaro;5;Citta di Castello
-27;3;Casa del Diavolo;11;Pontevalleceppi Ripa
-27;4;Castel del Piano;6;Deruta San Nicolo
-27;9;Marra San Feliciano;12;Santa Sabina
-27;8;Mantignana Montemalbe;13;Selci Nardi
-27;10;Nestor;7;Lama
-28;7;Lama;14;Tuoro
-28;2;Capocavallo;16;Virtus Sangiustino
-28;15;Ventinella;1;Calzolaro
-28;5;Citta di Castello;3;Casa del Diavolo
-28;11;Pontevalleceppi Ripa;4;Castel del Piano
-28;6;Deruta San Nicolo;9;Marra San Feliciano
-28;12;Santa Sabina;8;Mantignana Montemalbe
-28;13;Selci Nardi;10;Nestor
-29;16;Virtus Sangiustino;7;Lama
-29;1;Calzolaro;2;Capocavallo
-29;3;Casa del Diavolo;15;Ventinella
-29;4;Castel del Piano;5;Citta di Castello
-29;9;Marra San Feliciano;11;Pontevalleceppi Ripa
-29;8;Mantignana Montemalbe;6;Deruta San Nicolo
-29;10;Nestor;12;Santa Sabina
-29;14;Tuoro;13;Selci Nardi
-30;13;Selci Nardi;16;Virtus Sangiustino
-30;7;Lama;1;Calzolaro
-30;2;Capocavallo;3;Casa del Diavolo
-30;15;Ventinella;4;Castel del Piano
-30;5;Citta di Castello;9;Marra San Feliciano
-30;11;Pontevalleceppi Ripa;8;Mantignana Montemalbe
+26;1;Calzolaro;11;Pontevalleceppi Ripa
+26;15;Ventinella;12;Santa Sabina
+26;14;Tuoro;13;Selci Nardi
+27;14;Tuoro;16;Virtus Sangiustino
+27;13;Selci Nardi;15;Ventinella
+27;12;Santa Sabina;1;Calzolaro
+27;11;Pontevalleceppi Ripa;2;Capocavallo
+27;10;Nestor;3;Casa del Diavolo
+27;9;Marra San Feliciano;4;Castel del Piano
+27;8;Mantignana Montemalbe;5;Citta di Castello
+27;7;Lama;6;Deruta San Nicolo
+28;16;Virtus Sangiustino;7;Lama
+28;6;Deruta San Nicolo;8;Mantignana Montemalbe
+28;5;Citta di Castello;9;Marra San Feliciano
+28;4;Castel del Piano;10;Nestor
+28;3;Casa del Diavolo;11;Pontevalleceppi Ripa
+28;2;Capocavallo;12;Santa Sabina
+28;1;Calzolaro;13;Selci Nardi
+28;15;Ventinella;14;Tuoro
+29;15;Ventinella;16;Virtus Sangiustino
+29;14;Tuoro;1;Calzolaro
+29;13;Selci Nardi;2;Capocavallo
+29;12;Santa Sabina;3;Casa del Diavolo
+29;11;Pontevalleceppi Ripa;4;Castel del Piano
+29;10;Nestor;5;Citta di Castello
+29;9;Marra San Feliciano;6;Deruta San Nicolo
+29;8;Mantignana Montemalbe;7;Lama
+30;16;Virtus Sangiustino;8;Mantignana Montemalbe
+30;7;Lama;9;Marra San Feliciano
 30;6;Deruta San Nicolo;10;Nestor
-30;12;Santa Sabina;14;Tuoro
+30;5;Citta di Castello;11;Pontevalleceppi Ripa
+30;4;Castel del Piano;12;Santa Sabina
+30;3;Casa del Diavolo;13;Selci Nardi
+30;2;Capocavallo;14;Tuoro
+30;1;Calzolaro;15;Ventinella

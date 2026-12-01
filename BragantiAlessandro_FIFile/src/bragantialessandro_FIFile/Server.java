@@ -120,11 +120,25 @@ public class Server {
         stagione.cartellaLoghi = "Promozione";
 
         try {
-            BufferedReader brSquadre = new BufferedReader(new FileReader("Squadre.txt"));
+            java.io.File fileSquadre = new java.io.File("Squadre.csv");
+            java.io.File fileCalendario = new java.io.File("Calendario.csv");
+
+            // Stampa in console dove Java sta cercando i file
+            System.out.println("Cerco Squadre.csv in: " + fileSquadre.getAbsolutePath());
+
+            if (!fileSquadre.exists() || !fileCalendario.exists()) {
+                System.out.println("ATTENZIONE: File CSV non trovati nella cartella sopra!");
+                return;
+            }
+
+            BufferedReader brSquadre = new BufferedReader(new FileReader(fileSquadre));
             String riga;
             while ((riga = brSquadre.readLine()) != null) {
-                if (riga.trim().isEmpty()) continue;
+                riga = riga.replace("\uFEFF", "").trim(); // Rimuove eventuali caratteri invisibili UTF-8 BOM di Excel
+                if (riga.isEmpty()) continue;
                 String[] dati = riga.split(";");
+                if (dati.length < 2 || dati[0].trim().equalsIgnoreCase("id")) continue;
+
                 Squadra s = new Squadra();
                 s.id = dati[0].trim();
                 s.nome = dati[1].trim();
@@ -132,10 +146,13 @@ public class Server {
             }
             brSquadre.close();
 
-            BufferedReader brCal = new BufferedReader(new FileReader("Calendario.txt"));
+            BufferedReader brCal = new BufferedReader(new FileReader(fileCalendario));
             while ((riga = brCal.readLine()) != null) {
-                if (riga.trim().isEmpty()) continue;
+                riga = riga.replace("\uFEFF", "").trim();
+                if (riga.isEmpty()) continue;
                 String[] dati = riga.split(";");
+                if (dati.length < 5 || dati[0].trim().equalsIgnoreCase("giornata")) continue;
+
                 Partita p = new Partita();
                 p.giornata = dati[0].trim();
                 p.idCasa = dati[1].trim();
@@ -145,8 +162,10 @@ public class Server {
                 stagione.calendario.add(p);
             }
             brCal.close();
+
+            System.out.println("Caricate " + stagione.classifica.size() + " squadre e " + stagione.calendario.size() + " partite.");
         } catch (Exception e) {
-            System.out.println("Errore lettura file Promozione: " + e.getMessage());
+            System.out.println("Errore lettura file CSV Promozione: " + e.getMessage());
         }
     }
 
@@ -210,6 +229,7 @@ public class Server {
         int numSquadre = stagione.classifica.size();
         int giornateAndata = numSquadre - 1;
         int idPartita = 1;
+        ArrayList<Partita> partiteRitorno = new ArrayList<>(); // Lista temporanea per il ritorno
 
         for (int g = 0; g < giornateAndata; g++) {
             for (int i = 0; i < numSquadre / 2; i++) {
@@ -234,7 +254,7 @@ public class Server {
                 andata.idOspite = ospite.id;
                 andata.squadraCasa = casa.nome;
                 andata.squadraOspite = ospite.nome;
-                stagione.calendario.add(andata);
+                stagione.calendario.add(andata); // Aggiunge subito solo l'andata (G1..G19)
 
                 Partita ritorno = new Partita();
                 ritorno.id = String.valueOf(idPartita++);
@@ -243,9 +263,12 @@ public class Server {
                 ritorno.idOspite = casa.id;
                 ritorno.squadraCasa = ospite.nome;
                 ritorno.squadraOspite = casa.nome;
-                stagione.calendario.add(ritorno);
+                partiteRitorno.add(ritorno); // Mette da parte il ritorno (G20..G38)
             }
         }
+
+        // Aggiunge tutto il girone di ritorno in fondo, dopo la 19ª giornata
+        stagione.calendario.addAll(partiteRitorno);
     }
 
     private void azzeraCampionato() {
