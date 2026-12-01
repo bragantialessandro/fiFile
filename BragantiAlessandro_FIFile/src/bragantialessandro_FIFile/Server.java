@@ -42,8 +42,8 @@ public class Server {
         String strAwayTeam;
     }
 
-  
     public Server() {
+        System.out.println("Server avviato sulla porta " + PORTA + "...");
         try {
             ServerSocket server = new ServerSocket(PORTA);
             while (true) {
@@ -70,11 +70,15 @@ public class Server {
             String comando = pezzi[0];
 
             if (comando.equals(Protocollo.CARICA_E_RESET)) {
-                scaricaDatiDaApi();
+                caricaPromozioneDaFile();
                 azzeraCampionato();
-                String testoJson = gson.toJson(stagione);
-                invia.println(testoJson);
+                invia.println(gson.toJson(stagione));
             } 
+            else if (comando.equals(Protocollo.CARICA_API)) {
+                scaricaSerieCDaApi();
+                azzeraCampionato();
+                invia.println(gson.toJson(stagione));
+            }
             else if (comando.equals(Protocollo.SCEGLI_SQUADRA)) {
                 String nomeScelto = pezzi[1];
                 stagione.nomeSquadraScelta = nomeScelto;
@@ -88,8 +92,7 @@ public class Server {
             } 
             else if (comando.equals(Protocollo.PROSSIMA_GIORNATA)) {
                 simulaGiornata();
-                String testoJson = gson.toJson(stagione);
-                invia.println(testoJson);
+                invia.println(gson.toJson(stagione));
             } 
             else if (comando.equals(Protocollo.SALVA_FILE)) {
                 String percorso = pezzi[1];
@@ -103,8 +106,7 @@ public class Server {
                 FileReader lettore = new FileReader(percorso);
                 stagione = gson.fromJson(lettore, StatoStagione.class);
                 lettore.close();
-                String testoJson = gson.toJson(stagione);
-                invia.println(testoJson);
+                invia.println(gson.toJson(stagione));
             }
 
             client.close();
@@ -113,11 +115,46 @@ public class Server {
         }
     }
 
-   private void scaricaDatiDaApi() {
+    private void caricaPromozioneDaFile() {
         stagione = new StatoStagione();
+        stagione.cartellaLoghi = "Promozione";
 
         try {
-            // 1. Prova a scaricare le squadre da TheSportsDB
+            BufferedReader brSquadre = new BufferedReader(new FileReader("Squadre.txt"));
+            String riga;
+            while ((riga = brSquadre.readLine()) != null) {
+                if (riga.trim().isEmpty()) continue;
+                String[] dati = riga.split(";");
+                Squadra s = new Squadra();
+                s.id = dati[0].trim();
+                s.nome = dati[1].trim();
+                stagione.classifica.add(s);
+            }
+            brSquadre.close();
+
+            BufferedReader brCal = new BufferedReader(new FileReader("Calendario.txt"));
+            while ((riga = brCal.readLine()) != null) {
+                if (riga.trim().isEmpty()) continue;
+                String[] dati = riga.split(";");
+                Partita p = new Partita();
+                p.giornata = dati[0].trim();
+                p.idCasa = dati[1].trim();
+                p.squadraCasa = dati[2].trim();
+                p.idOspite = dati[3].trim();
+                p.squadraOspite = dati[4].trim();
+                stagione.calendario.add(p);
+            }
+            brCal.close();
+        } catch (Exception e) {
+            System.out.println("Errore lettura file Promozione: " + e.getMessage());
+        }
+    }
+
+    private void scaricaSerieCDaApi() {
+        stagione = new StatoStagione();
+        stagione.cartellaLoghi = "SerieC";
+
+        try {
             String jsonSquadre = leggiPaginaWeb(INDIRIZZO_SQUADRE);
             RispostaSquadreApi datiSquadre = gson.fromJson(jsonSquadre, RispostaSquadreApi.class);
             if (datiSquadre != null && datiSquadre.teams != null) {
@@ -131,7 +168,6 @@ public class Server {
                 }
             }
 
-            // 2. Prova a scaricare le partite da TheSportsDB
             String jsonPartite = leggiPaginaWeb(INDIRIZZO_PARTITE);
             RispostaPartiteApi datiPartite = gson.fromJson(jsonPartite, RispostaPartiteApi.class);
             if (datiPartite != null && datiPartite.events != null) {
@@ -148,16 +184,15 @@ public class Server {
                 }
             }
         } catch (Exception e) {
-            System.out.println("API bloccata (403) o offline: carico le squadre di riserva...");
+            System.out.println("API bloccata o offline: carico Serie C di riserva...");
         }
 
-        // Se l'API ha restituito 403 o 0 squadre, popola comunque le squadre e il calendario
         if (stagione.classifica.isEmpty()) {
-            caricaDatiDiRiserva();
+            caricaSerieCDiRiserva();
         }
     }
 
-   private void caricaDatiDiRiserva() {
+    private void caricaSerieCDiRiserva() {
         String[] nomiSquadre = {
             "Arezzo", "Ascoli", "Campobasso", "Carpi", "Gubbio",
             "Legnago Salus", "Lucchese", "Milan Futuro", "Perugia", "Pescara",
@@ -169,11 +204,9 @@ public class Server {
             Squadra s = new Squadra();
             s.id = String.valueOf(100 + i);
             s.nome = nomiSquadre[i];
-            s.stemma = null;
             stagione.classifica.add(s);
         }
 
-        // Genera automaticamente il calendario completo con alternanza casa/trasferta
         int numSquadre = stagione.classifica.size();
         int giornateAndata = numSquadre - 1;
         int idPartita = 1;
@@ -185,8 +218,6 @@ public class Server {
                 if (i == 0) {
                     idxOspite = numSquadre - 1;
                 }
-
-                // Alterna casa e trasferta nelle giornate pari e dispari
                 if (g % 2 == 1) {
                     int temp = idxCasa;
                     idxCasa = idxOspite;
@@ -196,7 +227,6 @@ public class Server {
                 Squadra casa = stagione.classifica.get(idxCasa);
                 Squadra ospite = stagione.classifica.get(idxOspite);
 
-                // Partita di andata
                 Partita andata = new Partita();
                 andata.id = String.valueOf(idPartita++);
                 andata.giornata = String.valueOf(g + 1);
@@ -206,7 +236,6 @@ public class Server {
                 andata.squadraOspite = ospite.nome;
                 stagione.calendario.add(andata);
 
-                // Partita di ritorno (campi invertiti rispetto all'andata)
                 Partita ritorno = new Partita();
                 ritorno.id = String.valueOf(idPartita++);
                 ritorno.giornata = String.valueOf(g + 1 + giornateAndata);
@@ -218,6 +247,7 @@ public class Server {
             }
         }
     }
+
     private void azzeraCampionato() {
         stagione.giornataAttuale = 1;
         stagione.ultimaPartita = null;
@@ -324,16 +354,11 @@ public class Server {
         return null;
     }
 
-   private String leggiPaginaWeb(String indirizzo) throws Exception {
+    private String leggiPaginaWeb(String indirizzo) throws Exception {
         URL url = new URL(indirizzo);
         HttpURLConnection connessione = (HttpURLConnection) url.openConnection();
         connessione.setRequestMethod("GET");
-        
-        // Header completi per superare il filtro anti-bot di Cloudflare
-        connessione.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
-        connessione.setRequestProperty("Accept", "application/json, text/plain, */*");
-        connessione.setRequestProperty("Accept-Language", "it-IT,it;q=0.9,en-US;q=0.8,en;q=0.7");
-
+        connessione.setRequestProperty("User-Agent", "Mozilla/5.0");
         BufferedReader lettore = new BufferedReader(new InputStreamReader(connessione.getInputStream()));
         StringBuilder testo = new StringBuilder();
         String riga;

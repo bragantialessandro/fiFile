@@ -85,28 +85,33 @@ public class FormCampionato extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(41, 41, 41)
+                .addGap(101, 101, 101)
                 .addComponent(lblLogoCasa, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(46, 46, 46)
                 .addComponent(lblRisultatoCasa)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(lblRisultatoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 92, Short.MAX_VALUE)
                 .addComponent(lblLogoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(33, 33, 33))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(54, 54, 54)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblRisultatoCasa)
-                    .addComponent(jLabel2)
-                    .addComponent(lblRisultatoOspiti)
-                    .addComponent(lblLogoCasa, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblLogoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(72, 72, 72)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblRisultatoCasa)
+                            .addComponent(jLabel2)
+                            .addComponent(lblRisultatoOspiti)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(44, 44, 44)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblLogoOspiti, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblLogoCasa, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -147,7 +152,7 @@ public class FormCampionato extends javax.swing.JFrame {
                             .addComponent(btnCaricaPercorso)
                             .addComponent(btnSalvaPercorso)
                             .addComponent(btnProssimaPartita))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 159, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(lblLogoSquadraScelta, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -192,8 +197,8 @@ public class FormCampionato extends javax.swing.JFrame {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 446, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jScrollPane2)
+                .addContainerGap())
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -224,7 +229,7 @@ public class FormCampionato extends javax.swing.JFrame {
             pnlStatisticheMarcatoriLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlStatisticheMarcatoriLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 383, Short.MAX_VALUE)
                 .addContainerGap())
         );
         pnlStatisticheMarcatoriLayout.setVerticalGroup(
@@ -242,10 +247,12 @@ public class FormCampionato extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlStatisticheMarcatori, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(pnlStatisticheMarcatori, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
@@ -277,7 +284,7 @@ public class FormCampionato extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSalvaPercorsoActionPerformed
 
     private void btnCaricaPercorsoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCaricaPercorsoActionPerformed
-        caricaFile();
+        caricaDaApiRest();
     }//GEN-LAST:event_btnCaricaPercorsoActionPerformed
 
     private void cmbSquadreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSquadreActionPerformed
@@ -305,8 +312,8 @@ public class FormCampionato extends javax.swing.JFrame {
             return null;
         }
     }
+
     private void avviaEResetta() {
-        // 1. Ricorda quale squadra era selezionata prima del reset (se presente)
         String squadraPrecedente = null;
         if (cmbSquadre.getSelectedItem() != null) {
             squadraPrecedente = cmbSquadre.getSelectedItem().toString();
@@ -322,8 +329,7 @@ public class FormCampionato extends javax.swing.JFrame {
                 cmbSquadre.addItem(s.nome);
             }
 
-            // 2. Ripristina la squadra che avevi selezionato e comunicala al Server
-            if (squadraPrecedente != null) {
+            if (squadraPrecedente != null && esisteSquadra(squadraPrecedente)) {
                 cmbSquadre.setSelectedItem(squadraPrecedente);
                 stagioneAttuale.nomeSquadraScelta = squadraPrecedente;
                 mandaComando(Protocollo.SCEGLI_SQUADRA + Protocollo.SEPARATORE + squadraPrecedente);
@@ -340,6 +346,41 @@ public class FormCampionato extends javax.swing.JFrame {
             aggiornaSchermo(stagioneAttuale);
         }
     }
+
+    private void caricaDaApiRest() {
+        String testoJson = mandaComando(Protocollo.CARICA_API);
+        if (testoJson != null) {
+            stagioneAttuale = gson.fromJson(testoJson, StatoStagione.class);
+
+            cmbSquadre.removeAllItems();
+            for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
+                Squadra s = stagioneAttuale.classifica.get(i);
+                cmbSquadre.addItem(s.nome);
+            }
+
+            if (cmbSquadre.getSelectedItem() != null) {
+                String prima = cmbSquadre.getSelectedItem().toString();
+                stagioneAttuale.nomeSquadraScelta = prima;
+                mandaComando(Protocollo.SCEGLI_SQUADRA + Protocollo.SEPARATORE + prima);
+                mostraStemma(prima, lblLogoSquadraScelta);
+            }
+
+            lblRisultatoCasa.setText("0");
+            lblRisultatoOspiti.setText("0");
+            aggiornaSchermo(stagioneAttuale);
+            javax.swing.JOptionPane.showMessageDialog(this, "Campionato Serie C caricato dalle API REST!");
+        }
+    }
+
+    private boolean esisteSquadra(String nome) {
+        for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
+            if (stagioneAttuale.classifica.get(i).nome.equals(nome)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void giocaProssima() {
         if (cmbSquadre.getSelectedItem() == null) {
             return;
@@ -368,6 +409,7 @@ public class FormCampionato extends javax.swing.JFrame {
             }
         }
     }
+
     private void salvaFile() {
         javax.swing.JFileChooser finestraFile = new javax.swing.JFileChooser();
         int scelta = finestraFile.showSaveDialog(this);
@@ -383,32 +425,7 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
 
-    private void caricaFile() {
-        javax.swing.JFileChooser finestraFile = new javax.swing.JFileChooser();
-        int scelta = finestraFile.showOpenDialog(this);
-        if (scelta == javax.swing.JFileChooser.APPROVE_OPTION) {
-            String percorso = finestraFile.getSelectedFile().getAbsolutePath();
-            String testoJson = mandaComando(Protocollo.CARICA_FILE + Protocollo.SEPARATORE + percorso);
-            if (testoJson != null) {
-                stagioneAttuale = gson.fromJson(testoJson, StatoStagione.class);
-
-                cmbSquadre.removeAllItems();
-                for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
-                    Squadra s = stagioneAttuale.classifica.get(i);
-                    cmbSquadre.addItem(s.nome);
-                }
-
-                if (stagioneAttuale.nomeSquadraScelta != null) {
-                    cmbSquadre.setSelectedItem(stagioneAttuale.nomeSquadraScelta);
-                    mostraStemma(stagioneAttuale.nomeSquadraScelta, lblLogoSquadraScelta);
-                }
-                aggiornaSchermo(stagioneAttuale);
-            }
-        }
-    }
-
     private void aggiornaSchermo(StatoStagione stato) {
-        // 1. Riempie la tabella della classifica ed evidenzia la squadra scelta
         javax.swing.table.DefaultTableModel tabellaClassifica = (javax.swing.table.DefaultTableModel) tblClassifica.getModel();
         tabellaClassifica.setRowCount(0);
         int rigaDaEvidenziare = -1;
@@ -432,7 +449,6 @@ public class FormCampionato extends javax.swing.JFrame {
             tblClassifica.setRowSelectionInterval(rigaDaEvidenziare, rigaDaEvidenziare);
         }
 
-        // 2. Aggiorna il tabellone risultato e gli stemmi delle due sfidanti
         if (stato.ultimaPartita != null) {
             Partita p = stato.ultimaPartita;
             lblRisultatoCasa.setText(String.valueOf(p.golCasa));
@@ -441,7 +457,6 @@ public class FormCampionato extends javax.swing.JFrame {
             mostraStemma(p.squadraOspite, lblLogoOspiti);
         }
 
-        // 3. Riempie la tabella con lo storico delle partite della squadra scelta
         javax.swing.table.DefaultTableModel tabellaStorico = (javax.swing.table.DefaultTableModel) tblMarcatori.getModel();
         tabellaStorico.setRowCount(0);
         for (int i = 0; i < stato.calendario.size(); i++) {
@@ -457,33 +472,6 @@ public class FormCampionato extends javax.swing.JFrame {
         }
     }
 
-    private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
-        if (stagioneAttuale == null || nomeSquadra == null) {
-            etichetta.setIcon(null);
-            etichetta.setText("");
-            return;
-        }
-        for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
-            Squadra s = stagioneAttuale.classifica.get(i);
-            if (s.nome.equals(nomeSquadra)) {
-                if (s.stemma != null) {
-                    try {
-                        java.net.URL indirizzoImmagine = new java.net.URL(s.stemma + "/tiny");
-                        javax.swing.ImageIcon icona = new javax.swing.ImageIcon(indirizzoImmagine);
-                        java.awt.Image immagine = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
-                        etichetta.setText("");
-                        etichetta.setIcon(new javax.swing.ImageIcon(immagine));
-                        return;
-                    } catch (Exception errore) {
-                        // Se fallisce il caricamento mostra il nome sotto
-                    }
-                }
-                etichetta.setIcon(null);
-                etichetta.setText(nomeSquadra);
-                return;
-            }
-        }
-    }
     private int cercaPosizione(String nomeSquadra) {
         for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
             Squadra s = stagioneAttuale.classifica.get(i);
@@ -493,6 +481,47 @@ public class FormCampionato extends javax.swing.JFrame {
         }
         return -1;
     }
+
+    private void mostraStemma(String nomeSquadra, javax.swing.JLabel etichetta) {
+        if (stagioneAttuale == null || nomeSquadra == null) {
+            etichetta.setIcon(null);
+            etichetta.setText("");
+            return;
+        }
+
+        // 1. Cerca prima nella cartella locale ("Promozione" o "SerieC")
+        String percorsoLocale = stagioneAttuale.cartellaLoghi + "/" + nomeSquadra + ".png";
+        java.io.File fileLogo = new java.io.File(percorsoLocale);
+
+        if (fileLogo.exists()) {
+            javax.swing.ImageIcon icona = new javax.swing.ImageIcon(percorsoLocale);
+            java.awt.Image immagine = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
+            etichetta.setText("");
+            etichetta.setIcon(new javax.swing.ImageIcon(immagine));
+            return;
+        }
+
+        // 2. Se non esiste localmente, prova a scaricarlo dall'URL API
+        for (int i = 0; i < stagioneAttuale.classifica.size(); i++) {
+            Squadra s = stagioneAttuale.classifica.get(i);
+            if (s.nome.equals(nomeSquadra) && s.stemma != null) {
+                try {
+                    java.net.URL indirizzoImmagine = new java.net.URL(s.stemma + "/tiny");
+                    javax.swing.ImageIcon icona = new javax.swing.ImageIcon(indirizzoImmagine);
+                    java.awt.Image immagine = icona.getImage().getScaledInstance(90, 90, java.awt.Image.SCALE_SMOOTH);
+                    etichetta.setText("");
+                    etichetta.setIcon(new javax.swing.ImageIcon(immagine));
+                    return;
+                } catch (Exception errore) {
+                }
+            }
+        }
+
+        // 3. Altrimenti mostra il nome testuale
+        etichetta.setIcon(null);
+        etichetta.setText(nomeSquadra);
+    }
+    
 
     
     

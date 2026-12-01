@@ -12,12 +12,11 @@ public class Squadra {
     public String id;
     public String nome;
     public String stemma;
-
-    public int punti = 0;
-    public int giocate = 0;
-    public int vinte = 0;
-    public int pareggiate = 0;
-    public int perse = 0;
-    public int golFatti = 0;
-    public int golSubiti = 0;
+    public int punti;
+    public int giocate;
+    public int vinte;
+    public int pareggiate;
+    public int perse;
+    public int golFatti;
+    public int golSubiti;
 }

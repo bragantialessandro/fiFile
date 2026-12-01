@@ -9,9 +9,10 @@ import java.util.ArrayList;
  * @author braganti.alessandro
  */
 public class StatoStagione {
+    public String cartellaLoghi = "Promozione"; // "Promozione" o "SerieC"
+    public int giornataAttuale = 1;
     public String idSquadraScelta;
     public String nomeSquadraScelta;
-    public int giornataAttuale = 1;
     public Partita ultimaPartita;
     public ArrayList<Squadra> classifica = new ArrayList<>();
     public ArrayList<Partita> calendario = new ArrayList<>();
